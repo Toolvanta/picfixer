@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" aria-hidden="true">
+  <!-- Rounded square frame -->
+  <rect x="6" y="6" width="52" height="52" rx="14" stroke="#8B5CF6" stroke-width="4.5" />
+  <!-- Rounded portrait silhouette (head and shoulders) -->
+  <circle cx="35" cy="27" r="7.5" fill="#FFB59A" />
+  <path d="M21 50 C21 40.5 27.2 36.5 35 36.5 C42.8 36.5 49 40.5 49 50" fill="#FFB59A" />
+  <!-- Slim magic wand angled from lower left -->
+  <path d="M13 51 L24 34" stroke="#8B5CF6" stroke-width="4.5" stroke-linecap="round" />
+  <path d="M21.5 37.8 L24 34" stroke="#F3EEFA" stroke-width="2.2" stroke-linecap="round" />
+  <!-- Four-point sparkle above portrait head -->
+  <path d="M25.5 14 L27.3 18.7 L32 20.5 L27.3 22.3 L25.5 27 L23.7 22.3 L19 20.5 L23.7 18.7 Z" fill="#8B5CF6" />
+  <circle cx="25.5" cy="20.5" r="2.1" fill="#B4482C" />
+</svg>

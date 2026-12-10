@@ -1,0 +1,294 @@
+/* Magic Violet & Soft Peach visual identity for Photo Magic (README B11). Loaded after #shared/ui/styles.css. */
+
+:root {
+  --tk-brand: #8B5CF6;
+  --tk-brand-ink: #0B0518;
+  --tk-brand-hover: color-mix(in srgb, #8B5CF6 84%, #ffffff);
+  --tk-brand-soft: color-mix(in srgb, #8B5CF6 12%, #ffffff);
+  --tk-accent-2: #B4482C;
+
+  --tk-ink: #0B0518;
+  --tk-ink-2: #161028;
+  --tk-ink-text: #F3EEFA;
+  --tk-ink-muted: #B2A8C2;
+
+  --tk-bg: #FFF8F4;
+  --tk-surface: #FFFFFF;
+  --tk-surface-2: #FDF2EC;
+  --tk-text: #1F1830;
+  --tk-muted: #675E73;
+  --tk-border: #EBDDD6;
+  --tk-focus: #B4482C;
+
+  --tk-radius: 18px;
+  --tk-radius-sm: 12px;
+  --tk-shadow: 0 2px 6px rgb(139 92 246 / 0.06), 0 10px 28px rgb(11 5 24 / 0.07);
+  --tk-shadow-lg: 0 18px 42px rgb(139 92 246 / 0.16);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --tk-brand: #8B5CF6;
+    --tk-brand-ink: #0B0518;
+    --tk-brand-hover: color-mix(in srgb, #8B5CF6 84%, #ffffff);
+    --tk-brand-soft: color-mix(in srgb, #8B5CF6 16%, #141022);
+    --tk-accent-2: #FFB59A;
+
+    --tk-ink: #0B0518;
+    --tk-ink-2: #19132B;
+    --tk-ink-text: #F3EEFA;
+    --tk-ink-muted: #B2A8C2;
+
+    --tk-bg: #141022;
+    --tk-surface: #1E1830;
+    --tk-surface-2: #27203B;
+    --tk-text: #F3EEFA;
+    --tk-muted: #B2A8C2;
+    --tk-border: #3A3150;
+    --tk-focus: #8B5CF6;
+    --tk-shadow: 0 2px 6px rgb(0 0 0 / 0.35), 0 12px 32px rgb(11 5 24 / 0.45);
+    --tk-shadow-lg: 0 20px 44px rgb(0 0 0 / 0.55);
+  }
+}
+
+/* Primary action buttons stay crisp near-black (#0B0518) on Magic Violet (#8B5CF6) = 4.73:1 */
+.tk-btn:not(.tk-btn-dark):not(.tk-btn-ghost) {
+  background: var(--tk-brand);
+  color: var(--tk-brand-ink);
+}
+
+.tk-hero a,
+.tk-prose a:not(.tk-btn) {
+  color: var(--tk-accent-2);
+}
+
+.tk-tool {
+  border: 0;
+  box-shadow: var(--tk-shadow);
+}
+
+.pf-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Split workbench layout (B11: input left, strip middle, output right) */
+.pf-split {
+  display: grid;
+  gap: 1rem;
+  align-items: stretch;
+}
+
+@media (min-width: 960px) {
+  .pf-split {
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 280px) minmax(0, 1fr);
+  }
+}
+
+.pf-split-two {
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (min-width: 880px) {
+  .pf-split-two {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.pf-panel {
+  background: var(--tk-surface);
+  border-radius: var(--tk-radius);
+  box-shadow: var(--tk-shadow);
+  padding: 1rem;
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  min-width: 0;
+}
+
+.pf-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.pf-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: var(--tk-brand-soft);
+  color: var(--tk-text);
+}
+
+.pf-badge-after {
+  background: color-mix(in srgb, var(--tk-accent-2) 15%, var(--tk-surface));
+  color: var(--tk-accent-2);
+}
+
+.pf-strip {
+  background: var(--tk-surface-2);
+  border-radius: var(--tk-radius);
+  padding: 1rem;
+  display: grid;
+  gap: 0.85rem;
+  align-content: start;
+  min-width: 0;
+}
+
+.pf-checker {
+  background:
+    repeating-conic-gradient(rgba(139, 92, 246, 0.1) 0% 25%, transparent 0% 50%) 50% / 16px 16px;
+}
+
+/* Signature draggable wand wipe comparison */
+.pf-wand-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--tk-radius);
+  box-shadow: var(--tk-shadow);
+  cursor: ew-resize;
+  user-select: none;
+  touch-action: none;
+}
+
+.pf-wand-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #8B5CF6;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.pf-wand-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: #8B5CF6;
+  color: #0B0518;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 4px 16px rgb(11 5 24 / 0.28);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+@keyframes pfSparkle {
+  0% { transform: translate(-50%, -50%) scale(0.9); box-shadow: 0 0 0 0 rgb(139 92 246 / 0.55); }
+  60% { transform: translate(-50%, -50%) scale(1.12); box-shadow: 0 0 0 12px rgb(139 92 246 / 0); }
+  100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 0 0 rgb(139 92 246 / 0); }
+}
+
+.pf-wand-knob.is-sparkle {
+  animation: pfSparkle 0.4s ease-out;
+}
+
+/* Six group showcase cards on home */
+.pf-cat-grid {
+  display: grid;
+  gap: 20px;
+}
+
+.pf-cat-card {
+  padding: 20px;
+  border-radius: var(--tk-radius);
+  background: var(--tk-surface);
+  box-shadow: var(--tk-shadow);
+}
+
+.pf-cat-card h3 {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+  color: var(--tk-accent-2);
+}
+
+.pf-cat-tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pf-cat-tools a {
+  display: grid;
+  gap: 4px;
+  padding: 14px;
+  border-radius: var(--tk-radius-sm);
+  text-decoration: none;
+  color: var(--tk-text);
+  background: var(--tk-surface-2);
+  border: 1px solid var(--tk-border);
+  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+}
+
+.pf-cat-tools a:hover {
+  border-color: var(--tk-brand);
+  background: var(--tk-brand-soft);
+  transform: translateY(-1px);
+}
+
+.pf-cat-tools a strong {
+  color: var(--tk-text);
+  font-size: 15px;
+}
+
+.pf-cat-tools a span {
+  font-size: 13px;
+  color: var(--tk-muted);
+}
+
+/* Localized script font rules (B12) */
+[data-locale="ur"] {
+  font-family: var(--font-ur), "Noto Nastaliq Urdu", "Noto Naskh Arabic", serif;
+}
+
+[data-locale="ur"] h1,
+[data-locale="ur"] h2,
+[data-locale="ur"] h3 {
+  line-height: 1.55;
+}
+
+[data-locale="ar"] {
+  font-family: var(--font-ar), "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+}
+
+[data-locale="hi"] {
+  font-family: var(--font-hi), "Hind", "Nirmala UI", sans-serif;
+}
+
+[data-locale="zh"] {
+  font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
+}
+
+[data-locale="ru"] h1,
+[data-locale="ru"] h2,
+[data-locale="ru"] h3 {
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-wand-knob.is-sparkle {
+    animation: none;
+  }
+  .pf-cat-tools a {
+    transition: none;
+  }
+}
